@@ -1,0 +1,28 @@
+<div class="bg-slate-50 p-4 rounded-md border border-slate-200">
+    <h3 class="font-semibold text-slate-700 mb-3 border-b pb-2">Results</h3>
+    
+    <div class="space-y-3">
+        {% if results %}
+            {% for result in results %}
+                <div class="flex items-center justify-between bg-white p-3 rounded shadow-sm">
+                    <span class="text-sm truncate w-1/2" title="{{ result.name }}">
+                        {{ result.name }}
+                    </span>
+                    
+                    {% if result.status == 'success' %}
+                        <a href="{{ url_for('main.download', filename=result.download_url) }}" 
+                           class="text-xs bg-green-600 text-white px-3 py-1.5 rounded hover:bg-green-700 transition">
+                           Download
+                        </a>
+                    {% else %}
+                        <span class="text-xs text-red-500 font-medium">
+                            Failed: {{ result.msg }}
+                        </span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-sm text-red-500">No results returned.</p>
+        {% endif %}
+    </div>
+</div>
